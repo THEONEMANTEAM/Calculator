@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>SCI·100 — Scientific Calculator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<div class="desk">
+  <div class="calculator">
+
+    <div class="case-label">
+      <span class="brand">SCI<span class="brand-dot">·</span>100</span>
+      <span class="tagline">scientific &amp; matrix calculator</span>
+    </div>
+
+    <div class="screen-housing">
+      <div class="indicators">
+        <span class="indicator" id="ind-deg">DEG</span>
+        <span class="indicator" id="ind-rad">RAD</span>
+        <span class="indicator" id="ind-2nd">2ND</span>
+        <span class="indicator" id="ind-m">M</span>
+      </div>
+      <div class="screen">
+        <div class="screen-scanlines"></div>
+        <div class="expression-line" id="expression">0</div>
+        <div class="result-line" id="result">0</div>
+      </div>
+    </div>
+
+    <nav class="mode-tabs">
+      <button class="mode-tab active" data-mode="basic">Basic</button>
+      <button class="mode-tab" data-mode="scientific">Scientific</button>
+      <button class="mode-tab" data-mode="matrix">Matrix</button>
+      <button class="mode-tab" data-mode="stats">Stats</button>
+    </nav>
+
+    <!-- BASIC PANEL -->
+    <section class="panel" data-panel="basic">
+      <div class="keys keys-basic">
+        <button class="key key-danger" data-action="clear">AC</button>
+        <button class="key key-danger" data-action="back">⌫</button>
+        <button class="key key-op" data-key="%">%</button>
+        <button class="key key-op" data-key="/">÷</button>
+
+        <button class="key" data-key="7">7</button>
+        <button class="key" data-key="8">8</button>
+        <button class="key" data-key="9">9</button>
+        <button class="key key-op" data-key="*">×</button>
+
+        <button class="key" data-key="4">4</button>
+        <button class="key" data-key="5">5</button>
+        <button class="key" data-key="6">6</button>
+        <button class="key key-op" data-key="-">−</button>
+
+        <button class="key" data-key="1">1</button>
+        <button class="key" data-key="2">2</button>
+        <button class="key" data-key="3">3</button>
+        <button class="key key-op" data-key="+">+</button>
+
+        <button class="key" data-key="(">(</button>
+        <button class="key" data-key="0">0</button>
+        <button class="key" data-key=")">)</button>
+        <button class="key" data-key=".">.</button>
+
+        <button class="key key-equals key-span4" data-action="equals">=</button>
+      </div>
+    </section>
+
+    <!-- SCIENTIFIC PANEL -->
+    <section class="panel hidden" data-panel="scientific">
+      <div class="keys keys-scientific">
+        <button class="key key-func" data-action="mc">MC</button>
+        <button class="key key-func" data-action="mr">MR</button>
+        <button class="key key-func" data-action="m-plus">M+</button>
+        <button class="key key-func" data-action="m-minus">M−</button>
+
+        <button class="key key-func" data-action="second-toggle">2nd</button>
+        <button class="key key-func" data-action="angle-toggle" id="angleToggle">DEG</button>
+        <button class="key key-func" data-key="pi">π</button>
+        <button class="key key-func" data-key="e">e</button>
+
+        <button class="key key-func" data-primary="sin(" data-secondary="asin(" data-label="sin" data-label2="sin⁻¹">sin</button>
+        <button class="key key-func" data-primary="cos(" data-secondary="acos(" data-label="cos" data-label2="cos⁻¹">cos</button>
+        <button class="key key-func" data-primary="tan(" data-secondary="atan(" data-label="tan" data-label2="tan⁻¹">tan</button>
+        <button class="key key-op" data-key="^">^</button>
+
+        <button class="key key-func" data-primary="sinh(" data-secondary="asinh(" data-label="sinh" data-label2="sinh⁻¹">sinh</button>
+        <button class="key key-func" data-primary="cosh(" data-secondary="acosh(" data-label="cosh" data-label2="cosh⁻¹">cosh</button>
+        <button class="key key-func" data-primary="tanh(" data-secondary="atanh(" data-label="tanh" data-label2="tanh⁻¹">tanh</button>
+        <button class="key key-func" data-key="sqrt(">√</button>
+
+        <button class="key key-func" data-primary="ln(" data-secondary="exp(" data-label="ln" data-label2="eˣ">ln</button>
+        <button class="key key-func" data-primary="log(" data-secondary="2^" data-label="log" data-label2="2ˣ">log</button>
+        <button class="key key-func" data-key="(">(</button>
+        <button class="key key-func" data-key=")">)</button>
+
+        <button class="key" data-key="7">7</button>
+        <button class="key" data-key="8">8</button>
+        <button class="key" data-key="9">9</button>
+        <button class="key key-op" data-key="/">÷</button>
+
+        <button class="key" data-key="4">4</button>
+        <button class="key" data-key="5">5</button>
+        <button class="key" data-key="6">6</button>
+        <button class="key key-op" data-key="*">×</button>
+
+        <button class="key" data-key="1">1</button>
+        <button class="key" data-key="2">2</button>
+        <button class="key" data-key="3">3</button>
+        <button class="key key-op" data-key="-">−</button>
+
+        <button class="key key-danger" data-action="clear">AC</button>
+        <button class="key" data-key="0">0</button>
+        <button class="key" data-key=".">.</button>
+        <button class="key key-op" data-key="+">+</button>
+
+        <button class="key key-danger" data-action="back">⌫</button>
+        <button class="key key-op" data-key="!">x!</button>
+        <button class="key key-equals key-span2" data-action="equals">=</button>
+      </div>
+    </section>
+
+    <!-- MATRIX PANEL -->
+    <section class="panel hidden" data-panel="matrix">
+      <div class="matrix-wrap">
+        <div class="size-select">
+          <span class="size-label">Size</span>
+          <button class="size-btn active" data-size="2">2×2</button>
+          <button class="size-btn" data-size="3">3×3</button>
+          <button class="size-btn" data-size="4">4×4</button>
+        </div>
+
+        <div class="matrix-pair">
+          <div class="matrix-block">
+            <span class="matrix-name">Matrix A</span>
+            <div class="matrix-grid" id="matrixA"></div>
+          </div>
+          <div class="matrix-block">
+            <span class="matrix-name">Matrix B</span>
+            <div class="matrix-grid" id="matrixB"></div>
+          </div>
+        </div>
+
+        <div class="matrix-ops">
+          <button class="key key-func" data-matrix-op="add">A + B</button>
+          <button class="key key-func" data-matrix-op="sub">A − B</button>
+          <button class="key key-func" data-matrix-op="mul">A × B</button>
+          <button class="key key-func" data-matrix-op="transA">Aᵗ</button>
+          <button class="key key-func" data-matrix-op="transB">Bᵗ</button>
+          <button class="key key-func" data-matrix-op="detA">det(A)</button>
+          <button class="key key-func" data-matrix-op="detB">det(B)</button>
+          <button class="key key-func" data-matrix-op="invA">A⁻¹</button>
+          <button class="key key-func" data-matrix-op="invB">B⁻¹</button>
+          <button class="key key-danger" data-matrix-op="clear">Clear</button>
+        </div>
+
+        <div class="result-panel" id="matrixResult"></div>
+      </div>
+    </section>
+
+    <!-- STATS PANEL -->
+    <section class="panel hidden" data-panel="stats">
+      <div class="stats-wrap">
+        <div class="stats-block">
+          <span class="matrix-name">Data set (comma separated)</span>
+          <input type="text" id="statsInput" class="stats-input" placeholder="e.g. 12, 15, 11, 18, 20" />
+          <button class="key key-equals key-full" id="statsCompute">Compute statistics</button>
+          <div class="result-panel" id="statsResult"></div>
+        </div>
+
+        <div class="stats-block">
+          <span class="matrix-name">Permutations &amp; Combinations</span>
+          <div class="combo-inputs">
+            <label>n <input type="number" id="combN" class="stats-input small" value="5" /></label>
+            <label>r <input type="number" id="combR" class="stats-input small" value="2" /></label>
+          </div>
+          <button class="key key-equals key-full" id="combosCompute">Compute nPr, nCr, n!</button>
+          <div class="result-panel" id="combosResult"></div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjs/11.11.0/math.js"></script>
+<script src="calculator.js"></script>
+</body>
+</html>
